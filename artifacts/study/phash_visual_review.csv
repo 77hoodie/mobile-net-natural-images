@@ -1,0 +1,9 @@
+val_file,train_file,val_class,train_class,distance,avaliacao_visual,observacao
+fruit/fruit_0141.jpg,fruit/fruit_0866.jpg,fruit,fruit,0,quase idêntico,Similaridade visual no painel; identidade da captura ou do objeto físico não estabelecida.
+fruit/fruit_0490.jpg,fruit/fruit_0428.jpg,fruit,fruit,0,quase idêntico,Similaridade visual no painel; identidade da captura ou do objeto físico não estabelecida.
+fruit/fruit_0818.jpg,fruit/fruit_0035.jpg,fruit,fruit,0,quase idêntico,Similaridade visual no painel; identidade da captura ou do objeto físico não estabelecida.
+fruit/fruit_0044.jpg,fruit/fruit_0894.jpg,fruit,fruit,2,quase idêntico,Similaridade visual no painel; identidade da captura ou do objeto físico não estabelecida.
+fruit/fruit_0057.jpg,fruit/fruit_0076.jpg,fruit,fruit,2,quase idêntico,Similaridade visual no painel; identidade da captura ou do objeto físico não estabelecida.
+fruit/fruit_0188.jpg,fruit/fruit_0847.jpg,fruit,fruit,2,quase idêntico,Similaridade visual no painel; identidade da captura ou do objeto físico não estabelecida.
+fruit/fruit_0216.jpg,fruit/fruit_0435.jpg,fruit,fruit,2,objetos distintos,"Frutas de aparência diferente, com silhueta e composição similares; pHash não confirma duplicidade."
+fruit/fruit_0281.jpg,fruit/fruit_0388.jpg,fruit,fruit,2,quase idêntico,Similaridade visual no painel; identidade da captura ou do objeto físico não estabelecida.

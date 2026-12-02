@@ -1,0 +1,2 @@
+source,author,license,expected,predicted,score,correct
+https://commons.wikimedia.org/wiki/File:Cat_-_03.jpg,Wiki Asmah,CC BY-SA 4.0,gato,gato,0.9999977350234985,True

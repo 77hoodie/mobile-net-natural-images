@@ -1,0 +1,36 @@
+{
+  "model": "A",
+  "classes": [
+    "airplane",
+    "car",
+    "cat",
+    "dog",
+    "flower",
+    "fruit",
+    "motorbike",
+    "person"
+  ],
+  "classes_pt": [
+    "avião",
+    "carro",
+    "gato",
+    "cachorro",
+    "flor",
+    "fruta",
+    "motocicleta",
+    "pessoa"
+  ],
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "input_dtype": "float32",
+  "external_resize": "tf.image.resize_with_pad, bilinear, antialias=True",
+  "external_pixel_range": [
+    0,
+    255
+  ],
+  "internal_rescaling": "x/127.5-1",
+  "checkpoint_sha256": "4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f"
+}

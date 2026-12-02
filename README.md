@@ -1,79 +1,79 @@
 # Classificação de imagens naturais com MobileNetV2
 
-Estudo de classificação supervisionada multiclasse com MobileNetV2, pesos ImageNet, transfer learning, fine-tuning e explicabilidade. O objetivo é investigar o desempenho e a natureza das características associadas às previsões, distinguindo associação estatística de reconhecimento semântico e de possíveis atalhos do dataset.
+Estudo de classificação supervisionada multiclasse por transfer learning, fine-tuning e explicabilidade. Investiga-se a associação entre previsões e rótulos, a dependência da organização espacial e a presença de pistas indiretas no dataset.
 
 ## Dados e protocolo
 
-O [Natural Images](https://www.kaggle.com/datasets/prasunroy/natural-images) reúne 6.899 imagens de oito categorias: avião, carro, gato, cachorro, flor, fruta, motocicleta e pessoa.
-
-| Conjunto | Imagens | Proporção |
-|---|---:|---:|
-| Treino | 4.829 | 70% |
-| Validação | 1.035 | 15% |
-| Teste | 1.035 | 15% |
-
-A divisão estratificada (seed 42) é registrada em `splits/holdout.csv`. Não há hashes RGB exatos compartilhados entre os subconjuntos. O teste é reservado até a recomendação do modelo. A auditoria de similaridade, os controles de acaso e a investigação visual utilizam treino e validação.
+O [Natural Images](https://www.kaggle.com/datasets/prasunroy/natural-images) reúne 6.899 imagens de oito categorias: avião, carro, gato, cachorro, flor, fruta, motocicleta e pessoa. A divisão estratificada, registrada em `splits/holdout.csv`, contém 4.829 imagens de treino, 1.035 de validação e 1.035 de teste (70/15/15). Os hashes RGB exatos não atravessam os subconjuntos. A similaridade aproximada constitui uma limitação discutida no estudo.
 
 ## Metodologia
 
-A MobileNetV2 utiliza convoluções separáveis, resíduos invertidos e gargalos lineares. A entrada RGB é redimensionada para 224×224 com padding, preservando proporções, e normalizada internamente para [-1,1]. A cabeça consiste em Global Average Pooling, Dropout (0,2) e Dense com oito saídas softmax. A aumentação aplica espelhamento horizontal e rotação de até ±18° exclusivamente no treino.
+A MobileNetV2 combina convoluções separáveis, resíduos invertidos e gargalos lineares. A entrada RGB é redimensionada para 224×224 com padding e normalizada internamente para [-1, 1]. A cabeça classificadora utiliza Global Average Pooling, dropout de 0,2 e oito saídas softmax. A aumentação horizontal e a rotação de até ±18° são aplicadas somente durante o treino.
 
-| Condição | Blocos ajustáveis da base | Parâmetros treináveis | LR |
+| Condição | Blocos da base ajustáveis | Parâmetros treináveis | LR |
 |---|---|---:|---:|
 | Baseline | Nenhum | 10.248 | 0,001 |
 | A | 13–16 + Conv_1 | 1.673.608 | 0,00001 |
 | B | 6–16 + Conv_1 | 2.148.040 | 0,00001 |
 
-A e B partem do mesmo checkpoint da baseline, com Adam novo, Batch Normalization congelada, batch 32, até 20 épocas adicionais e early stopping de paciência 4. O F1 macro de validação é o critério primário de seleção. As condições compartilham a arquitetura de inferência (2.268.232 parâmetros totais).
+A e B partiram de cópias independentes do mesmo checkpoint, com Adam novo, Batch Normalization congelada, batch 32, máximo de 20 épocas adicionais e early stopping de paciência 4. As três condições utilizam a mesma arquitetura de inferência, com 2.268.232 parâmetros totais. O F1 macro de validação é o critério primário de seleção; em empate, prioriza-se menor número de parâmetros ajustados.
 
-## Resultados registrados
+## Resultados na validação
 
-A condição de referência foi executada com TensorFlow 2.20.0 em CPU.
+| Métrica | Baseline | A | B |
+|---|---:|---:|---:|
+| Acurácia | 99,81% | 99,90% | 99,90% |
+| F1 macro | 99,78% | 99,88% | 99,88% |
+| Balanced accuracy | 99,77% | 99,89% | 99,89% |
+| Loss | 0,008307 | 0,003374 | 0,003242 |
+| Erros | 2 | 1 | 1 |
+| Melhor época / épocas executadas | 5 / 9 | 7 / 11 | 5 / 9 |
+| Tempo de treino da condição (CPU) | 17 min 33 s | 24 min 44 s | 25 min 44 s |
 
-| Indicador | Validação |
+Os dois ajustes corrigiram a mesma imagem de avião e mantiveram o mesmo erro residual, sem introduzir novos erros. O ganho de 0,097 p.p. de acurácia equivale a uma única imagem. O intervalo bootstrap pareado descritivo inclui zero. A condição A foi recomendada pelo critério predefinido, em empate com B no F1 macro e com menor quantidade de parâmetros ajustados. O registro da decisão, anterior à avaliação no teste, encontra-se em `artifacts/study/model_recommendation.json`.
+
+## Aprendizagem e possíveis atalhos
+
+| Controle | Acurácia |
 |---|---:|
-| Acurácia | 99,81% |
-| F1 macro | 99,78% |
-| Balanced accuracy | 99,77% |
-| Loss | 0,008307 |
-| Acertos | 1.033 / 1.035 |
-| Melhor época / épocas executadas | 5 / 9 |
-| Tempo de treino | 17 min 33 s |
+| Palpite uniforme (esperança) | 12,50% |
+| Rótulos de treino permutados | 11,30% |
+| Classe majoritária | 14,49% |
+| Dimensões | 60,29% |
+| Histogramas de cor | 53,43% |
+| Dimensões + cor | 76,33% |
+| CNN em escala de cinza | 99,61% |
+| CNN com blocos embaralhados | 17,10% |
+| CNN com pixels embaralhados | 12,85% |
 
-Os dois erros correspondem a aviões classificados como cachorro e flor. A reanálise das previsões originais encontrou 14,49% de acurácia para o controle majoritário e 12,71% em média sob permutação dos rótulos (2.000 repetições; máximo de 16,33%; p empírico corrigido de 0,000500). O intervalo de Wilson de 95% para a acurácia observada é de 99,30% a 99,95%, sob hipótese de independência. Esses dados mostram associação entre previsões e rótulos, mas não demonstram reconhecimento semântico ou generalização externa.
+O desempenho excede os controles de acaso, mas a informação discriminativa de dimensões e cores mostra a disponibilidade de pistas indiretas. A queda com embaralhamento espacial sustenta dependência da organização visual, sem comprovar reconhecimento semântico.
 
-As demais análises e os treinamentos A/B estão implementados, porém ainda não possuem resultados de execução. Nenhuma métrica de teste foi obtida.
+A auditoria pHash sinalizou 564 pares entre treino e validação (146 imagens de validação, 14,11%). A revisão amostral dos oito pares exibidos identificou exemplos quase idênticos e um candidato visualmente distinto. Excluindo todos os candidatos com distância até 8, a acurácia da baseline permaneceu em 99,78% e a dos ajustes em 99,89% (889 imagens). Essa análise não certifica independência, nem exclui possível sobreposição com ImageNet. A divisão original foi mantida para comparação condicionada ao protocolo; um estudo de generalização mais rigoroso exigiria divisão por grupos e novo treinamento.
 
-## Investigação complementar
+## Explicabilidade
 
-- Controle de acaso, calibração, margem top-2 e entropia.
-- Auditoria de similaridade aproximada por pHash entre treino e validação.
-- Classificadores logísticos de dimensões e histogramas RGB, incluindo controle com rótulos permutados.
-- Perturbações de cor e organização espacial na validação.
-- Grad-CAM sobre `out_relu`, com logits, classes-alvo fixas e controle de oclusão.
-- Comparação pareada de erros, métricas por classe, curvas e matrizes de confusão.
-- Recomendação fundamentada antes da avaliação no teste, exportação e demonstração de inferência externa.
+O Grad-CAM utiliza logits e a camada `out_relu` (7×7×1280), com classes-alvo fixas na comparação. Os 18 mapas comparativos dos quatro casos de referência foram anotados em `gradcam_visual_review.csv`. Os mapas de avião destacam, em alguns casos, regiões de padding, inclusive após a correção de uma classificação. Na oclusão de 83 imagens, ocultar regiões destacadas pelo Grad-CAM provocou maior queda do logit que a oclusão aleatória em 64 casos (77,11%). As evidências são complementares, não demonstrações causais de reconhecimento semântico.
 
-## Execução
+## Execução e reprodutibilidade
 
-O notebook principal é [`mobilenetv2_natural_images.ipynb`](mobilenetv2_natural_images.ipynb). A primeira célula informa as dependências. Recomenda-se um ambiente com GPU para o fine-tuning; os tempos em hardware distinto devem ser interpretados com cautela. O KaggleHub obtém o dataset automaticamente; uma cópia local pode ser indicada em `NATURAL_IMAGES_DIR`.
+O notebook principal é [`mobilenetv2_natural_images.ipynb`](mobilenetv2_natural_images.ipynb). As dependências são informadas na primeira célula; as execuções registradas utilizaram TensorFlow 2.20.0. O dataset é obtido pelo KaggleHub ou por uma cópia local indicada em `NATURAL_IMAGES_DIR`.
 
-A execução sequencial reutiliza o checkpoint original quando disponível. A compatibilidade do manifesto é verificada, inclusive em sistemas que alteram as quebras de linha LF/CRLF. O histórico e os arquivos originais não são sobrescritos. Os novos checkpoints A/B são reutilizados quando os hashes e configurações correspondem. Execuções interrompidas sem metadados completos exigem remoção ou arquivamento dos artefatos incompletos da respectiva condição.
+Os checkpoints, históricos e saídas de treino/validação são preservados. A execução sequencial reutiliza os checkpoints disponíveis quando os hashes e configurações correspondem. A seção 18 formaliza a recomendação e reproduz a sensibilidade pHash com os CSVs existentes. A seção 19 é autocontida quanto ao estado do kernel e realiza a inferência no teste com os três checkpoints já salvos, sem retreinamento, seguida de uma triagem pHash secundária contra treino e validação. A seção 20 exporta A, carrega o modelo salvo e demonstra inferência externa.
 
-As seções 13–17 produzem as auditorias, os mapas, os treinamentos e a comparação na validação. A seção 18 calcula a recomendação quantitativa. O arquivo `artifacts/study/gradcam_visual_review.csv` registra a classificação qualitativa dos mapas (`objeto`, `fundo`, `ambos`, `inconclusiva`) e a respectiva interpretação. A aprovação `AUDITORIA_REVISADA=True` e a variável `JUSTIFICATIVA_QUALITATIVA` da seção 18 formalizam a revisão da similaridade, dos mapas, dos erros e do custo; devem refletir observações efetivas. Sem essa aprovação, o teste e a inferência externa permanecem bloqueados. Após a recomendação registrada, as seções 19–20 avaliam os modelos no teste e demonstram a reutilização do modelo recomendado.
+**Estado dos registros:** as seções até a recomendação possuem resultados e análises consolidados. As saídas de teste e de inferência externa são produzidas pelas duas últimas células de código; não há valores de teste antecipados neste documento. Após a execução, os CSVs `test_comparison.csv`, `test_per_class.csv`, `phash_test_sensitivity.csv` e `external_prediction.csv` registram os resultados. A recomendação não é alterada pelo teste.
 
-A fotografia externa é [Cat - 03.jpg](https://commons.wikimedia.org/wiki/File:Cat_-_03.jpg), de Wiki Asmah (CC BY-SA 4.0). Caso a obtenção automática seja bloqueada, o arquivo original pode ser colocado em `artifacts/study/external_cat.jpg`.
+A fotografia externa selecionada é [Cat - 03.jpg](https://commons.wikimedia.org/wiki/File:Cat_-_03.jpg), de Wiki Asmah (CC BY-SA 4.0). Se o acesso automático à fonte estiver indisponível, o arquivo original pode ser colocado em `artifacts/study/external_cat.jpg`.
 
 ## Arquivos
 
-- `mobilenetv2_natural_images.ipynb`: estudo, metodologia, código e saídas da condição de referência.
-- `splits/holdout.csv`: manifesto original.
-- `artifacts/baseline_best.keras`: checkpoint original.
-- `artifacts/baseline_*.csv` / `baseline_config.json`: histórico, previsões e configuração originais.
-- `artifacts/baseline_saved_predictions_audit.json`: controle estatístico calculado sobre as previsões originais.
-- `artifacts/study/`: novas métricas, modelos, previsões e registros de análise após execução.
-- `artifacts/study/figures/`: figuras em PNG, incluindo mapas comparativos dos casos selecionados.
-- `ALTERACOES.md`: registro das modificações e verificações.
+- `mobilenetv2_natural_images.ipynb`: metodologia, experimentos, saídas e interpretação.
+- `splits/holdout.csv`: divisão original.
+- `artifacts/baseline_best.keras`: checkpoint de referência.
+- `artifacts/study/finetune_A_best.keras`: checkpoint recomendado.
+- `artifacts/study/finetune_B_best.keras`: checkpoint da condição B.
+- `artifacts/study/`: previsões, métricas, históricos, registros de auditoria e recomendação.
+- `artifacts/study/figures/`: curvas, matrizes e painéis visuais em PNG.
+- `ALTERACOES.md`: registro de alterações, verificações e limitações.
 
 ## Referências
 

@@ -1,0 +1,20 @@
+{
+  "model": "A",
+  "criterion": "val_f1_macro",
+  "tie_break": "trainable_params",
+  "metrics": {
+    "accuracy": 0.9990338164251208,
+    "f1_macro": 0.9988315460720292,
+    "balanced_accuracy": 0.9988532110091743,
+    "errors": 1.0
+  },
+  "split_sha256": "8b9631838aadf936164ac97467318b9a2594c2eca1abda97d3ae9904f9ad0533",
+  "checkpoints": {
+    "Baseline": "a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e",
+    "A": "4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f",
+    "B": "922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3"
+  },
+  "audit_scope": "revisão amostral de 8 pares; 18 mapas; sensibilidade sobre todos os candidatos",
+  "independence_certified": false,
+  "qualitative_review": "A e B empatam no F1 macro e nas previsões de classe; A ajusta menos parâmetros e requer menor tempo. Os 18 mapas foram inspecionados e a revisão amostral de oito pares pHash foi registrada. A sensibilidade excluindo todos os candidatos até 8 mantém acurácia elevada. Mantém-se o holdout original para comparação condicionada ao protocolo, sem certificar independência; a possível sobreposição com ImageNet e a influência do padding permanecem limitações. A avaliação no teste será descritiva e não alterará a recomendação."
+}

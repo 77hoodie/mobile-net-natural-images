@@ -1,19 +1,19 @@
 file,model,checkpoint_sha256,target,real,pred,target_score,map_null,regiao,interpretacao
-airplane/airplane_0190.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,avião,avião,cachorro,0.1413290947675705,False,,
-airplane/airplane_0190.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,avião,avião,cachorro,0.16942858695983887,False,,
-airplane/airplane_0190.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,avião,avião,cachorro,0.16382379829883575,False,,
-airplane/airplane_0190.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,cachorro,avião,cachorro,0.8307660818099976,False,,
-airplane/airplane_0190.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,cachorro,avião,cachorro,0.7554839253425598,False,,
-airplane/airplane_0190.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,cachorro,avião,cachorro,0.8156732320785522,False,,
-airplane/airplane_0032.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,avião,avião,flor,0.14073090255260468,False,,
-airplane/airplane_0032.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,avião,avião,avião,0.589097797870636,False,,
-airplane/airplane_0032.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,avião,avião,avião,0.707109808921814,False,,
-airplane/airplane_0032.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,flor,avião,flor,0.6514444351196289,False,,
-airplane/airplane_0032.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,flor,avião,avião,0.2797013521194458,False,,
-airplane/airplane_0032.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,flor,avião,avião,0.27280232310295105,False,,
-flower/flower_0587.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,flor,flor,flor,0.6153537631034851,False,,
-flower/flower_0587.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,flor,flor,flor,0.936547577381134,False,,
-flower/flower_0587.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,flor,flor,flor,0.5265668630599976,False,,
-dog/dog_0430.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,cachorro,cachorro,cachorro,0.696003794670105,False,,
-dog/dog_0430.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,cachorro,cachorro,cachorro,0.5850906372070312,False,,
-dog/dog_0430.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,cachorro,cachorro,cachorro,0.7226743102073669,False,,
+airplane/airplane_0190.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,avião,avião,cachorro,0.1413290947675705,False,fundo,Destaques concentrados na faixa preta esquerda; pouca sobreposição direta com a aeronave.
+airplane/airplane_0190.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,avião,avião,cachorro,0.1694285869598388,False,fundo,"Maior destaque na faixa preta esquerda, sem concentração visível sobre a aeronave."
+airplane/airplane_0190.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,avião,avião,cachorro,0.1638237982988357,False,fundo,Destaque intenso na faixa preta esquerda e secundário na direita; a aeronave permanece pouco destacada.
+airplane/airplane_0190.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,cachorro,avião,cachorro,0.8307660818099976,False,ambos,"Destaque na cauda e na parte inferior da silhueta, abrangendo também o céu adjacente."
+airplane/airplane_0190.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,cachorro,avião,cachorro,0.7554839253425598,False,ambos,"Destaque no meio da fuselagem e céu próximo, com contribuição visual na região inferior."
+airplane/airplane_0190.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,cachorro,avião,cachorro,0.8156732320785522,False,ambos,Destaque junto à parte inferior da fuselagem e céu próximo; permanece o erro.
+airplane/airplane_0032.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,avião,avião,flor,0.1407309025526046,False,fundo,"Destaques nas faixas de padding inferior e superior esquerda, com pouca sobreposição com o avião."
+airplane/airplane_0032.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,avião,avião,avião,0.589097797870636,False,fundo,"Destaques principais na faixa inferior de padding, mesmo após a correção da previsão."
+airplane/airplane_0032.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,avião,avião,avião,0.707109808921814,False,fundo,Destaque mais concentrado na faixa inferior de padding; o score correto aumenta sem concentração clara no objeto.
+airplane/airplane_0032.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,flor,avião,flor,0.6514444351196289,False,fundo,Destaque principal na faixa superior preta e secundário na faixa inferior.
+airplane/airplane_0032.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,flor,avião,avião,0.2797013521194458,False,fundo,"Destaque na faixa superior preta e contribuição secundária inferior, apesar da redução do score de flor."
+airplane/airplane_0032.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,flor,avião,avião,0.272802323102951,False,fundo,Destaques nas faixas superior e inferior de padding; a classe flor deixa de ser a previsão dominante.
+flower/flower_0587.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,flor,flor,flor,0.6153537631034851,False,ambos,"Destaque em folhagem, flores menores e regiões claras adjacentes ao arranjo."
+flower/flower_0587.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,flor,flor,flor,0.936547577381134,False,ambos,Destaque em folhagem e regiões laterais claras; o score da classe correta aumenta.
+flower/flower_0587.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,flor,flor,flor,0.5265668630599976,False,ambos,"Destaque na região superior esquerda, envolvendo folhagem e fundo; o score correto diminui."
+dog/dog_0430.jpg,Baseline,a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e,cachorro,cachorro,cachorro,0.696003794670105,False,objeto,"Destaque predominante na parte inferior do corpo da estátua, próximo às patas."
+dog/dog_0430.jpg,A,4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f,cachorro,cachorro,cachorro,0.5850906372070312,False,ambos,Destaque na parte inferior da estátua e região preta superior direita.
+dog/dog_0430.jpg,B,922bd1695a4a02319daa4efc959fee623ec0dfc5a7f2eec50f6ab922fd036cc3,cachorro,cachorro,cachorro,0.7226743102073669,False,ambos,Destaque no corpo da estátua e na faixa preta esquerda.
