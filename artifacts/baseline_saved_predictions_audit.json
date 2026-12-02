@@ -1,0 +1,13 @@
+{
+  "n": 1035,
+  "correct": 1033,
+  "accuracy": 0.9980676328502416,
+  "uniform_expected": 0.125,
+  "majority_accuracy": 0.14492753623188406,
+  "permutation_mean": 0.12714251207729468,
+  "permutation_max": 0.16328502415458937,
+  "permutation_p": 0.0004997501249375312,
+  "wilson_low": 0.9929818119279556,
+  "wilson_high": 0.9994699151819775,
+  "permutations": 2000
+}

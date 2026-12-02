@@ -1,0 +1,5 @@
+controle,accuracy,f1_macro,balanced_accuracy,errors
+Uniforme (esperança),0.125,,,
+Majoritário (treino),0.14492753623188406,0.03164556962025317,0.125,885.0
+Permutação (média),0.12714251207729468,,,
+Baseline,0.9980676328502416,0.9977599794525498,0.9977064220183487,2.0

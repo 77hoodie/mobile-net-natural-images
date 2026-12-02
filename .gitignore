@@ -1,0 +1,9 @@
+# Dataset local e caches
+data/
+dataset/
+natural_images/
+*.zip
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+kaggle.json

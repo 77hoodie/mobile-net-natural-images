@@ -1,0 +1,20 @@
+file,motivo,real,Baseline_prev,Baseline_score,Baseline_correct,A_prev,A_score,A_correct,B_prev,B_score,B_correct
+airplane/airplane_0190.jpg,Referência; Baseline: erro de maior score; A: erro de maior score; A: persistente; B: erro de maior score; B: persistente,avião,cachorro,0.8307661,False,cachorro,0.7554839,False,cachorro,0.81567323,False
+airplane/airplane_0032.jpg,Referência; Baseline: erro de maior score; A: acerto de menor score; A: acerto por classe; A: corrigido; B: acerto de menor score; B: acerto por classe; B: corrigido,avião,flor,0.65144444,False,avião,0.5890978,True,avião,0.7071098,True
+flower/flower_0587.jpg,Referência; Baseline: acerto de menor score; Baseline: acerto por classe; A: acerto por classe; B: acerto de menor score; B: acerto por classe,flor,flor,0.61535376,True,flor,0.9365476,True,flor,0.52656686,True
+dog/dog_0430.jpg,Referência; Baseline: acerto de menor score; Baseline: acerto por classe; A: acerto de menor score; A: acerto por classe; B: acerto de menor score; B: acerto por classe,cachorro,cachorro,0.6960038,True,cachorro,0.58509064,True,cachorro,0.7226743,True
+dog/dog_0689.jpg,Baseline: acerto de menor score,cachorro,cachorro,0.78766465,True,cachorro,0.99600667,True,cachorro,0.9935529,True
+dog/dog_0631.jpg,Baseline: acerto de menor score,cachorro,cachorro,0.8349671,True,cachorro,0.9990075,True,cachorro,0.99693143,True
+person/person_0217.jpg,Baseline: acerto por classe; A: acerto de menor score; A: acerto por classe; B: acerto por classe,pessoa,pessoa,0.8583886,True,pessoa,0.8974067,True,pessoa,0.98355293,True
+cat/cat_0321.jpg,Baseline: acerto por classe,gato,gato,0.8959167,True,gato,0.9994523,True,gato,0.9986712,True
+car/car_0287.jpg,Baseline: acerto por classe; A: acerto por classe; B: acerto por classe,carro,carro,0.90858805,True,carro,0.9945791,True,carro,0.9937888,True
+airplane/airplane_0180.jpg,Baseline: acerto por classe,avião,avião,0.9544711,True,avião,0.9995297,True,avião,0.99968076,True
+motorbike/motorbike_0153.jpg,Baseline: acerto por classe,motocicleta,motocicleta,0.9572114,True,motocicleta,0.9993255,True,motocicleta,0.99869734,True
+fruit/fruit_0667.jpg,Baseline: acerto por classe,fruta,fruta,0.9804073,True,fruta,0.9999616,True,fruta,0.9996892,True
+dog/dog_0407.jpg,A: acerto de menor score; B: acerto de menor score,cachorro,cachorro,0.9463311,True,cachorro,0.67705595,True,cachorro,0.96341485,True
+motorbike/motorbike_0132.jpg,A: acerto por classe,motocicleta,motocicleta,0.96028244,True,motocicleta,0.9979481,True,motocicleta,0.99899846,True
+cat/cat_0122.jpg,A: acerto por classe,gato,gato,0.96904814,True,gato,0.9991197,True,gato,0.9983847,True
+fruit/fruit_0567.jpg,A: acerto por classe,fruta,fruta,0.991614,True,fruta,0.99980575,True,fruta,0.99972314,True
+cat/cat_0476.jpg,B: acerto por classe,gato,gato,0.96242267,True,gato,0.99987996,True,gato,0.9868657,True
+motorbike/motorbike_0322.jpg,B: acerto por classe,motocicleta,motocicleta,0.9808483,True,motocicleta,0.9992513,True,motocicleta,0.998235,True
+fruit/fruit_0092.jpg,B: acerto por classe,fruta,fruta,0.99286747,True,fruta,0.9998368,True,fruta,0.9989293,True

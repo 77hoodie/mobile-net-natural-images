@@ -1,0 +1,19 @@
+{
+  "baseline_sha256": "a189fea6f052c6e6bee910a5728d5b4e3b8a699beeefc36e1f854ff6b6d9074e",
+  "split_sha256": "8b9631838aadf936164ac97467318b9a2594c2eca1abda97d3ae9904f9ad0533",
+  "first_block": 13,
+  "seed": 42,
+  "learning_rate": 1e-05,
+  "epochs_max": 20,
+  "batch_size": 32,
+  "patience": 4,
+  "monitor": "val_f1_macro",
+  "epochs": 11,
+  "best_epoch": 7,
+  "time_seconds": 1483.8693781998008,
+  "trainable_params": 1673608,
+  "checkpoint_sha256": "4867e31403f8f9fb6a611946ccd7a3ffc0483ec96e67c8338a391ad4afd8154f",
+  "tensorflow": "2.20.0",
+  "hardware": "CPU",
+  "platform": "Windows-11-10.0.26200-SP0"
+}
